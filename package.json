@@ -1,0 +1,18 @@
+{
+  "name": "orca-cli-auth",
+  "private": true,
+  "description": "Orca plugin: auth status of CLIs with expiring sessions, and one-click login.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "types": "orca plugin types .",
+    "typecheck": "tsc -p .",
+    "test": "orca plugin test .",
+    "check": "orca plugin check .",
+    "validate": "orca plugin validate ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
