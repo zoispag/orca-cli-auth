@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "cli-auth-status",
   "name": "CLI Auth Status",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "See at a glance which CLIs (AWS SSO, Teleport, gcloud, Azure, Vault, Argo CD, Kargo, Kubernetes, Cloudflare Access and more, or your own) are logged in, and start their login in an Orca terminal with one click.",
   "icon": "icons/plugin-icon.png",
   "cover": {

@@ -2,6 +2,11 @@
 
 All notable changes to this plugin. Versions follow [semver](https://semver.org).
 
+## 0.1.2 — 2026-12-20
+
+- Teleport: optional user and auth connector (`--user`, `--auth`) for login.
+- Azure: optional tenant and scope (`--tenant`, `--scope`), used by both the check and login.
+
 ## 0.1.1 — 2026-12-20
 
 - Listing images: a plugin icon, a cover and a screenshot (made with demo data) for Orca's
