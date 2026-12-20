@@ -72,11 +72,20 @@ export const TEMPLATES: readonly Template[] = [
     id: 'tsh',
     title: 'Teleport',
     icon: 'icons/teleport.png',
-    params: [{ key: 'proxy', label: 'Proxy', required: false, placeholder: 'teleport.example.com:443' }],
-    build: (p) => ({
-      statusCommand: p.proxy ? `tsh status --proxy=${q(p.proxy)}` : 'tsh status',
-      loginCommand: p.proxy ? `tsh login --proxy=${q(p.proxy)}` : 'tsh login'
-    })
+    params: [
+      { key: 'proxy', label: 'Proxy', required: false, placeholder: 'teleport.example.com:443' },
+      { key: 'user', label: 'User', required: false, placeholder: 'jane@example.com' },
+      { key: 'auth', label: 'Auth connector', required: false, placeholder: 'passwordless' }
+    ],
+    build: (p) => {
+      const proxy = p.proxy ? ` --proxy=${q(p.proxy)}` : ''
+      const user = p.user ? ` --user=${q(p.user)}` : ''
+      const auth = p.auth ? ` --auth=${q(p.auth)}` : ''
+      return {
+        statusCommand: `tsh status${proxy}`,
+        loginCommand: `tsh login${proxy}${user}${auth}`
+      }
+    }
   },
   {
     id: 'gcloud',

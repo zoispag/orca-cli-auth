@@ -34,7 +34,7 @@ Pick a template and fill in what it asks for, or choose **Custom command**.
 | Template | You fill in | Status check | Login |
 |---|---|---|---|
 | AWS SSO | profile, optional SSO session | `aws sts get-caller-identity --profile …` | `aws sso login --sso-session …` (or `--profile …`) |
-| Teleport | optional proxy | `tsh status` | `tsh login --proxy=…` |
+| Teleport | optional proxy, user, auth connector | `tsh status` | `tsh login --proxy=… --user=… --auth=…` |
 | Google Cloud | – | `gcloud auth print-access-token --quiet >/dev/null` | `gcloud auth login` |
 | Azure | – | `az account get-access-token --output none` | `az login` |
 | Vault | optional address, login method | `vault token lookup >/dev/null` | `vault login -method=oidc` |

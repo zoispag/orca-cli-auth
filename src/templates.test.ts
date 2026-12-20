@@ -76,3 +76,13 @@ test('new templates build the expected commands', () => {
   assert.equal(build('kerberos').statusCommand, 'klist -s')
   assert.match(build('azd').statusCommand, /grep -q '\^Logged in'$/)
 })
+
+test('tsh login passes user and auth connector', () => {
+  const t = findTemplate('tsh')!
+  const { params, errors } = checkParams(t, { proxy: 'teleport.example.com:443', user: 'jane@example.com', auth: 'passwordless' })
+  assert.deepEqual(errors, {})
+  const c = t.build(params)
+  assert.equal(c.statusCommand, "tsh status --proxy='teleport.example.com:443'")
+  assert.equal(c.loginCommand, "tsh login --proxy='teleport.example.com:443' --user='jane@example.com' --auth='passwordless'")
+  assert.equal(t.build(checkParams(t, {}).params).loginCommand, 'tsh login')
+})
