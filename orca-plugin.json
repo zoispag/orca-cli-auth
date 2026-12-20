@@ -2,9 +2,24 @@
   "manifestVersion": 2,
   "id": "cli-auth-status",
   "name": "CLI Auth Status",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "See at a glance which CLIs (AWS SSO, Teleport, gcloud, Azure, Vault, Argo CD, Kargo, Kubernetes, Cloudflare Access and more, or your own) are logged in, and start their login in an Orca terminal with one click.",
-  "engines": { "orca": ">=1.4.300" },
+  "icon": "icons/plugin-icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "CLI Auth Status: a panel listing CLIs such as AWS, Teleport, Kubernetes and Vault with their login status"
+  },
+  "screenshots": [
+    {
+      "path": "assets/screenshot-panel.png",
+      "alt": "The CLI Auth panel: one row per CLI with a status dot, who you are logged in as, when it was checked, and a Log in button",
+      "caption": "Every session at a glance, with one-click login",
+      "theme": "light"
+    }
+  ],
+  "engines": {
+    "orca": ">=1.4.300"
+  },
   "execution": "trusted-worker",
   "pluginApi": 1,
   "main": "src/worker.ts",
@@ -13,31 +28,90 @@
       {
         "id": "status",
         "title": "CLI Auth",
-        "icon": { "path": "M15.5 3a5.5 5.5 0 1 0 0 11a5.5 5.5 0 0 0 0-11z M11.6 12.4L3 21 M6 18l2.5 2.5 M8.5 15.5L11 18 M16.5 7.5h.01", "mode": "stroke" },
+        "icon": {
+          "path": "M15.5 3a5.5 5.5 0 1 0 0 11a5.5 5.5 0 0 0 0-11z M11.6 12.4L3 21 M6 18l2.5 2.5 M8.5 15.5L11 18 M16.5 7.5h.01",
+          "mode": "stroke"
+        },
         "entry": "src/panel.tsx",
         "ui": "components"
       }
     ],
     "commands": [
-      { "id": "cli-auth-status.open", "title": "CLI Auth: Show status panel", "when": "global" },
-      { "id": "cli-auth-status.refresh", "title": "CLI Auth: Check all now", "when": "global" }
+      {
+        "id": "cli-auth-status.open",
+        "title": "CLI Auth: Show status panel",
+        "when": "global"
+      },
+      {
+        "id": "cli-auth-status.refresh",
+        "title": "CLI Auth: Check all now",
+        "when": "global"
+      }
     ],
     "statusBarItems": [
-      { "id": "summary", "text": "CLI auth", "icon": "plug", "tone": "neutral", "tooltip": "CLI auth status", "alignment": "right", "command": "cli-auth-status.open" }
+      {
+        "id": "summary",
+        "text": "CLI auth",
+        "icon": "plug",
+        "tone": "neutral",
+        "tooltip": "CLI auth status",
+        "alignment": "right",
+        "command": "cli-auth-status.open"
+      }
     ],
     "settings": [
-      { "key": "intervalMinutes", "title": "Check interval (minutes)", "description": "How often logged-in CLIs are checked in the background. Logged-out CLIs are checked every 30 minutes at most, so a check that opens a browser doesn't do it constantly.", "type": "integer", "default": 5, "minimum": 1, "maximum": 60 },
-      { "key": "notifyOnExpiry", "title": "Notify when a session expires", "description": "Show a desktop notification when a CLI that was logged in fails two background checks in a row.", "type": "boolean", "default": true },
-      { "key": "loadInteractiveConfig", "title": "Load interactive shell config", "description": "Run checks with an interactive login shell (-ilc), so ~/.zshrc or ~/.bashrc is loaded. Only turn this on if your CLIs or their environment variables are set up there; it makes every check slower.", "type": "boolean", "default": false },
-      { "key": "shell", "title": "Shell", "description": "Absolute path of the shell used for checks. Leave empty to use your login shell.", "type": "string", "default": "", "maxLength": 256, "placeholder": "/bin/zsh" }
+      {
+        "key": "intervalMinutes",
+        "title": "Check interval (minutes)",
+        "description": "How often logged-in CLIs are checked in the background. Logged-out CLIs are checked every 30 minutes at most, so a check that opens a browser doesn't do it constantly.",
+        "type": "integer",
+        "default": 5,
+        "minimum": 1,
+        "maximum": 60
+      },
+      {
+        "key": "notifyOnExpiry",
+        "title": "Notify when a session expires",
+        "description": "Show a desktop notification when a CLI that was logged in fails two background checks in a row.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "loadInteractiveConfig",
+        "title": "Load interactive shell config",
+        "description": "Run checks with an interactive login shell (-ilc), so ~/.zshrc or ~/.bashrc is loaded. Only turn this on if your CLIs or their environment variables are set up there; it makes every check slower.",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "shell",
+        "title": "Shell",
+        "description": "Absolute path of the shell used for checks. Leave empty to use your login shell.",
+        "type": "string",
+        "default": "",
+        "maxLength": 256,
+        "placeholder": "/bin/zsh"
+      }
     ]
   },
   "capabilities": [
-    { "kind": "settings:own" },
-    { "kind": "storage:own" },
-    { "kind": "workspace:read" },
-    { "kind": "workspace:write" },
-    { "kind": "terminal:send" },
-    { "kind": "notifications:show" }
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "terminal:send"
+    },
+    {
+      "kind": "notifications:show"
+    }
   ]
 }
