@@ -36,7 +36,7 @@ Pick a template and fill in what it asks for, or choose **Custom command**.
 | AWS SSO | profile, optional SSO session | `aws sts get-caller-identity --profile …` | `aws sso login --sso-session …` (or `--profile …`) |
 | Teleport | optional proxy, user, auth connector | `tsh status` | `tsh login --proxy=… --user=… --auth=…` |
 | Google Cloud | – | `gcloud auth print-access-token --quiet >/dev/null` | `gcloud auth login` |
-| Azure | – | `az account get-access-token --output none` | `az login` |
+| Azure | optional tenant, scope | `az account get-access-token --tenant … --scope … --output none` | `az login --tenant … --scope …` |
 | Vault | optional address, login method | `vault token lookup >/dev/null` | `vault login -method=oidc` |
 | Argo CD | server, SSO on/off | `argocd account get-user-info --server … \| grep -q 'Logged In: true'` | `argocd login … --sso` (SSO is on by default) |
 | Kargo | server, SSO on/off | `kargo get projects >/dev/null` | `kargo login https://… --sso` (SSO is on by default) |

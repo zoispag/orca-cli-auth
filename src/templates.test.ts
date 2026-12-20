@@ -86,3 +86,13 @@ test('tsh login passes user and auth connector', () => {
   assert.equal(c.loginCommand, "tsh login --proxy='teleport.example.com:443' --user='jane@example.com' --auth='passwordless'")
   assert.equal(t.build(checkParams(t, {}).params).loginCommand, 'tsh login')
 })
+
+test('az passes tenant and scope to check and login', () => {
+  const t = findTemplate('az')!
+  const { params, errors } = checkParams(t, { tenant: 'contoso.onmicrosoft.com', scope: 'https://management.core.windows.net//.default' })
+  assert.deepEqual(errors, {})
+  const c = t.build(params)
+  assert.equal(c.statusCommand, "az account get-access-token --tenant 'contoso.onmicrosoft.com' --scope 'https://management.core.windows.net//.default' --output none")
+  assert.equal(c.loginCommand, "az login --tenant 'contoso.onmicrosoft.com' --scope 'https://management.core.windows.net//.default'")
+  assert.equal(t.build(checkParams(t, {}).params).statusCommand, 'az account get-access-token --output none')
+})

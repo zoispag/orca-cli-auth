@@ -102,11 +102,19 @@ export const TEMPLATES: readonly Template[] = [
     id: 'az',
     title: 'Azure',
     icon: 'icons/azure.png',
-    params: [],
-    build: () => ({
-      statusCommand: 'az account get-access-token --output none',
-      loginCommand: 'az login'
-    })
+    params: [
+      { key: 'tenant', label: 'Tenant', required: false, placeholder: 'contoso.onmicrosoft.com' },
+      { key: 'scope', label: 'Scope', required: false, placeholder: 'https://management.core.windows.net//.default' }
+    ],
+    // The same tenant and scope are used for the check, so it tests the token Log in gets.
+    build: (p) => {
+      const tenant = p.tenant ? ` --tenant ${q(p.tenant)}` : ''
+      const scope = p.scope ? ` --scope ${q(p.scope)}` : ''
+      return {
+        statusCommand: `az account get-access-token${tenant}${scope} --output none`,
+        loginCommand: `az login${tenant}${scope}`
+      }
+    }
   },
   {
     id: 'vault',
