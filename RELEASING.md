@@ -17,8 +17,9 @@ People who installed with `orca plugin install zoispag/orca-cli-auth` update wit
 - Orca's public directory: tag a release and add the `orca-plugin` topic
   (`gh repo edit zoispag/orca-cli-auth --add-topic orca-plugin`). It then shows at
   `https://orca.dev/plugins/zoispag/orca-cli-auth`.
-- Auto-updates need a catalog: an `orca-catalog.json` at the root of its own repo (for example
-  `zoispag/orca-catalog`; keeping it out of this repo keeps it out of the plugin's content hash).
+- Auto-updates come from the catalog at
+  [zoispag/orca-catalog](https://github.com/zoispag/orca-catalog) (a separate repo, so the
+  catalog stays out of this plugin's content hash).
   For each release, run `orca plugin release-entry .` here and paste its output as the newest
   entry under `releases`; never hand-write `commit` or `contentHash`. Users add the catalog under
   Settings → Plugins → ⋯ → Catalog sources…

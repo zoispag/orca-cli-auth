@@ -23,6 +23,10 @@ orca plugin install zoispag/orca-cli-auth
 Orca asks you to approve what the plugin may do (see [Permissions](#permissions)). Then open
 **CLI Auth** in the right sidebar and add your CLIs.
 
+For automatic updates, install it from the catalog instead: Settings → Plugins → ⋯ →
+**Catalog sources…** → add `https://github.com/zoispag/orca-catalog.git`, then install
+CLI Auth Status from there. Update with `orca plugin update` otherwise.
+
 ## Adding CLIs
 
 Pick a template and fill in what it asks for, or choose **Custom command**.
